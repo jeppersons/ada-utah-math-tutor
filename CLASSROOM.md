@@ -10,7 +10,12 @@ Ada interfaces to it fully rather than asking a school to adopt one more
 login, one more roster, one more place to check. The teacher's interface
 is Classroom; Ada is a guest in it.
 
-> **Status: interface design, not yet built.** This document specifies how
+> **Status: interface design, demo tenant stood up 2026-12-14.** A demo
+> school (Mount Olympus Demo School, mountolympusdemoschool.com) now runs
+> Google Workspace for Education Fundamentals as the test sandbox; email/DNS
+> setup was still propagating at stand-up (Google: up to 72 hours), and the
+> test teacher/student accounts and Classroom reporting code are not built yet.
+> This document specifies how
 > Ada reports to teachers. Real deployments require the school's Google
 > Workspace admin approval — an admin enables the integration in the
 > school's own tenant, under the school's own data rules. Nothing here
@@ -92,3 +97,21 @@ tutor with its own portal gets a bookmark nobody opens. Interfacing to
 the biggest product in the market — inside the school's own tenant, under
 the admin's approval — is how Ada stays both useful and inside the FERPA
 sandbox she was designed for.
+
+
+## Deployment shape (settled 2026-12-14)
+
+- **One Google join.** Deployment asks a school for one thing: its Google
+  Workspace for Education tenant. Contact and accounts stay in Gmail/Google;
+  there is no second platform to join. The only other key is the operator's
+  own model key that powers the agent.
+- **No Twilio, no phone.** Ada has no phone number and no telephony layer —
+  cut deliberately to decomplex deployment and keep student data inside the
+  Google sandbox.
+- **Appraisals live in the sandbox.** A session appraisal is written into the
+  school's Classroom/Drive for the teacher. It is never posted to a public
+  repository or any outside service.
+- **Cloud, honestly.** Google Workspace for Education is cloud-only; there is
+  no local-server version. Data is encrypted in transit and at rest and the
+  school holds the admin keys to its tenant — that tenant is the sandbox.
+  Schools that require data on their own premises should know this up front.
