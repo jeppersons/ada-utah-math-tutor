@@ -43,6 +43,35 @@ every lesson, teaches in the student's language, and never grades.
 - `WALKTHROUGH.md` — one step at a time, copy/paste/save, written for an
   amateur: Google account, notebook rebuild, model key, deploy, test,
   optional Classroom connection.
+- `ada_agent.py` — the deployable agent: standard-library-only Python
+  web chat. Loads `SOUL.md` + `BRAIN.md` as its system prompt, calls
+  Anthropic with **your** `ANTHROPIC_API_KEY` from an environment
+  secret, draws exact-count SVG via `graphics/`, and keeps per-student
+  session notes as JSON files in a local `data/` directory you control
+  (inspect = open the file, delete = delete the file). No phone, no
+  Twilio. `Dockerfile` and `.env.example` included; tests in `tests/`.
+- `knowledge/` — the agent's document shelf. **Ships empty on purpose**
+  (the Utah documents are linked, not redistributed — see
+  `knowledge/README.md`). While empty, Ada coaches the mathematics but
+  says the shelf is "not loaded yet" instead of asserting standard
+  codes or citations.
+
+## Deployable now — and what remains
+
+**Now:** a teacher or family can run the agent locally or in Docker
+with their own key and test the opening conversation, the Socratic
+ladder, exact-count drawings, and local session notes (WALKTHROUGH
+Step 6). The NotebookLM notebook (Steps 1–4) remains the fully loaded
+100-source tutor.
+
+**Remaining, honestly:** the agent's shelf ships empty until the
+operator loads documents per `knowledge/README.md`; 53 of the 100
+manifest URLs are still unverified slots to harvest from USBE's live
+Core Guides tab (47 verified verbatim; 3 dead Secondary II links
+flagged — re-checked Dec 14, 2026, the tab links do not render in a
+text fetch, so no new URLs were recorded rather than guessed);
+Google Classroom reporting is design-only (`CLASSROOM.md`), pending a
+school Workspace admin; cover art is not in the repo.
 
 ## The one-key setup
 

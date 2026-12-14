@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+# Student session notes are the deployer's records — never committed.
+data/*
+!data/.gitkeep
+# Shelf documents are downloaded by the deployer from USBE/UEN and are
+# not redistributed in this repository.
+knowledge/*
+!knowledge/README.md

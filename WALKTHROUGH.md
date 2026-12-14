@@ -75,22 +75,52 @@ That is a complete Ada. The remaining steps add the agent.
 
 **Check:** the key is saved in your password manager.
 
-## Step 6 of 8 — Deploy the agent with your keys as secrets
+## Step 6 of 8 — Deploy the agent with your key as a secret
 
-1. Copy this package's `SOUL.md` and `BRAIN.md` into your agent's
-   configuration as its character and instruction files. Ada's brain
-   prompt is those rules; her knowledge shelf is the same Utah math
-   documents from the manifest, each synced with its source URL in a
-   header so she can cite notebook + document. An empty shelf must
-   answer "not loaded yet," never improvise.
-2. Set your Anthropic key as a **secret/environment variable** in your
-   deploy (for example `ANTHROPIC_API_KEY`), using your host's secrets
-   mechanism — never committed to a repository.
-3. Deploy. Keep the graphics toolkit (`graphics/`) with the agent so
-   her drawings are exact-count and identical in every copy.
+The agent is `ada_agent.py` in this package: standard-library Python,
+no installs, no phone number. It loads `SOUL.md` + `BRAIN.md` as its
+system prompt, draws with `graphics/`, keeps per-student session notes
+as JSON files in `data/` (your directory — inspect or delete the file
+and Ada's memory of that student is inspected or gone), and reads its
+document shelf from `knowledge/` (ships empty; see
+`knowledge/README.md` — while empty she says "not loaded yet" instead
+of inventing standard codes).
 
-**Check:** no key appears in any file you could share; the agent starts
-and answers with the opening conversation from `BRAIN.md`.
+**Option A — run it locally** (needs Python 3.10+):
+
+```
+cd ada-utah-math-tutor
+export ANTHROPIC_API_KEY="paste-your-own-key-here"
+python3 ada_agent.py
+```
+
+Then open http://127.0.0.1:8765 in your browser. Health check:
+`curl http://127.0.0.1:8765/health` reports shelf size and whether
+your key is set (never the key itself). Stop with Ctrl-C.
+
+**Option B — Docker:**
+
+```
+cd ada-utah-math-tutor
+docker build -t ada-utah-math-tutor .
+docker run --rm -p 8765:8765 \
+  -e ANTHROPIC_API_KEY="paste-your-own-key-here" \
+  -v "$PWD/data:/app/data" \
+  ada-utah-math-tutor
+```
+
+Then open http://127.0.0.1:8765 . The `-v` mount keeps session notes
+in your own `data/` folder, inside your sandbox.
+
+Rules that keep you safe: the key lives only in the environment
+secret above (or your host's secrets manager) — never in code, never
+committed, never shared. `.env.example` shows the variable names with
+placeholder values only. To load the document shelf, follow
+`knowledge/README.md` (download from the manifest's public URLs, add
+`Title:` / `Source:` headers, restart).
+
+**Check:** no key appears in any file you could share; the page opens
+with Ada's opening conversation from `BRAIN.md`; `/health` answers.
 
 ## Step 7 of 8 — Test like a student
 
